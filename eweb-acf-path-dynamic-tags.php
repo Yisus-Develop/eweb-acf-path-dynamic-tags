@@ -6,6 +6,17 @@
  */
 if (!defined('ABSPATH')) exit;
 
+require_once plugin_dir_path( __FILE__ ) . 'includes/class-eweb-github-updater.php';
+
+add_action( 'init', function() {
+    new EWEB_GitHub_Updater( array(
+        'owner'       => 'Yisus-Develop',
+        'repo'        => 'eweb-acf-path-dynamic-tags',
+        'plugin_file' => plugin_basename( __FILE__ ),
+        'version'     => '1.1.3',
+    ) );
+} );
+
 /* ========= Helpers ========= */
 
 // Post ID de previsualización en Elementor
